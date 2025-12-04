@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Golden State Plumbing | Professional Plumbing Services Across California
+    </title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: #0a4a7a;
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo-icon {
+        font-size: 2.5rem;
+        margin-right: 15px;
+        color: #ffc107;
+      }
+
+      .logo-text h1 {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+      }
+
+      .logo-text p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      .contact-header {
+        text-align: right;
+      }
+
+      .phone {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffc107;
+      }
+
+      .hours {
+        font-size: 0.9rem;
+        margin-top: 5px;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #0d5a9c;
+        padding: 10px 0;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-right: 25px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #ffc107;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            rgba(10, 74, 122, 0.8),
+            rgba(10, 74, 122, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1621967299229-c6a266e7b7e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: #ffc107;
+        color: #333;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #ffca28;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        color: #0a4a7a;
+        font-size: 2.2rem;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background-color: #f0f8ff;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        color: #0a4a7a;
+        margin-bottom: 20px;
+      }
+
+      .service-card h3 {
+        margin-bottom: 15px;
+        color: #0a4a7a;
+      }
+
+      /* About Section */
+      .about {
+        padding: 80px 0;
+        background-color: #f0f8ff;
+      }
+
+      .about-content {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .about-text {
+        flex: 1;
+      }
+
+      .about-text h3 {
+        color: #0a4a7a;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .about-text p {
+        margin-bottom: 20px;
+      }
+
+      .about-image {
+        flex: 1;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Why Choose Us */
+      .why-choose {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .feature {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .feature i {
+        font-size: 2.5rem;
+        color: #0a4a7a;
+        margin-bottom: 20px;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 80px 0;
+        background-color: #f0f8ff;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .testimonial {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .testimonial p {
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      .client {
+        display: flex;
+        align-items: center;
+      }
+
+      .client-info h4 {
+        color: #0a4a7a;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px;
+      }
+
+      .contact-info h3 {
+        color: #0a4a7a;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+      }
+
+      .contact-details {
+        margin-top: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .contact-item i {
+        width: 40px;
+        font-size: 1.2rem;
+        color: #0a4a7a;
+      }
+
+      .service-areas {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #f0f8ff;
+        border-radius: 8px;
+      }
+
+      .service-areas h4 {
+        color: #0a4a7a;
+        margin-bottom: 10px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #0a4a7a;
+        color: white;
+        padding: 40px 0 20px;
+        text-align: center;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 30px;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 20px;
+        color: #ffc107;
+      }
+
+      .footer-links a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: #ffc107;
+      }
+
+      .copyright {
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .contact-header {
+          text-align: center;
+          margin-top: 15px;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .nav-links li {
+          margin-right: 0;
+          margin-bottom: 10px;
+        }
+
+        .hero h2 {
+          font-size: 2rem;
+        }
+
+        .about-content {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-faucet"></i>
+          </div>
+          <div class="logo-text">
+            <h1>Golden State Plumbing</h1>
+            <p>Licensed & Insured | Serving California Since 2005</p>
+          </div>
+        </div>
+        <div class="contact-header">
+          <div class="phone"><i class="fas fa-phone"></i> (818) 555-1234</div>
+          <div class="hours">24/7 Emergency Service | Call Anytime</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why-choose">Why Choose Us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <h2>Professional Plumbing Services You Can Trust</h2>
+        <p>
+          Fast, reliable, and affordable plumbing solutions for homeowners and
+          businesses across California. Emergency service available 24/7.
+        </p>
+        <a href="tel:8185551234" class="btn">
+          <i class="fas fa-phone"></i> Call Now For Immediate Service
+        </a>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">Our Plumbing Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Emergency Repairs</h3>
+            <p>
+              Leaky pipes, burst pipes, clogged drains, toilet repairs, and
+              other urgent plumbing issues fixed quickly.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-shower"></i>
+            </div>
+            <h3>Bathroom Plumbing</h3>
+            <p>
+              Toilet installation, shower and tub repairs, faucet replacement,
+              and bathroom remodeling plumbing.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-sink"></i>
+            </div>
+            <h3>Kitchen Plumbing</h3>
+            <p>
+              Garbage disposal installation, sink repair and replacement,
+              dishwasher hookups, and leak detection.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-water"></i>
+            </div>
+            <h3>Water Heater Services</h3>
+            <p>
+              Installation, repair, and maintenance of traditional and tankless
+              water heaters for optimal performance.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-filter"></i>
+            </div>
+            <h3>Water Treatment</h3>
+            <p>
+              Water softener installation, filtration systems, and water quality
+              solutions for healthier water.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <h3>Video Camera Inspection</h3>
+            <p>
+              Advanced camera technology to locate clogs, leaks, and other
+              issues within your plumbing system.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section-title">About Golden State Plumbing</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Family Owned & Operated Since 2005</h3>
+            <p>
+              Hi, I'm Mike Johnson, founder and lead plumber at Golden State
+              Plumbing. With over 18 years of experience serving California
+              communities, we've built our reputation on honesty, quality
+              workmanship, and fair pricing.
+            </p>
+            <p>
+              As a licensed, bonded, and insured plumbing contractor (License
+              #CAL123456), we take pride in every job we complete, whether it's
+              a simple faucet repair or a complete repiping project.
+            </p>
+            <p>
+              Our team of skilled plumbers undergoes continuous training to stay
+              current with the latest plumbing technologies and techniques,
+              ensuring we provide the best solutions for our customers.
+            </p>
+            <p>
+              We believe in transparent pricing, upfront estimates, and clean,
+              respectful work in your home or business.
+            </p>
+          </div>
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+              alt="Mike Johnson, Owner of Golden State Plumbing"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose" id="why-choose">
+      <div class="container">
+        <h2 class="section-title">Why Choose Golden State Plumbing</h2>
+        <div class="features">
+          <div class="feature">
+            <i class="fas fa-clock"></i>
+            <h3>24/7 Emergency Service</h3>
+            <p>
+              We're always here when you need us, day or night, weekends and
+              holidays included.
+            </p>
+          </div>
+
+          <div class="feature">
+            <i class="fas fa-dollar-sign"></i>
+            <h3>Upfront Pricing</h3>
+            <p>
+              No hidden fees or surprise charges. We provide detailed estimates
+              before any work begins.
+            </p>
+          </div>
+
+          <div class="feature">
+            <i class="fas fa-award"></i>
+            <h3>Licensed & Insured</h3>
+            <p>
+              Fully licensed, bonded, and insured for your protection (License
+              #CAL123456).
+            </p>
+          </div>
+
+          <div class="feature">
+            <i class="fas fa-thumbs-up"></i>
+            <h3>Satisfaction Guaranteed</h3>
+            <p>
+              We stand behind our work with a 100% satisfaction guarantee on all
+              services.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <p>
+              "Mike arrived within an hour of my call and fixed our leaking
+              water heater quickly. Professional, knowledgeable, and reasonably
+              priced. Highly recommend Golden State Plumbing!"
+            </p>
+            <div class="client">
+              <div class="client-info">
+                <h4>Sarah M.</h4>
+                <p>Los Angeles, CA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <p>
+              "I had a major plumbing emergency on a Sunday evening. Golden
+              State Plumbing responded immediately and resolved the issue. Their
+              technician was courteous and explained everything clearly."
+            </p>
+            <div class="client">
+              <div class="client-info">
+                <h4>Robert T.</h4>
+                <p>San Diego, CA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <p>
+              "They replaced all the plumbing in our older home. The crew was
+              punctual, clean, and professional. The work was completed on time
+              and within budget. Excellent service!"
+            </p>
+            <div class="client">
+              <div class="client-info">
+                <h4>Jennifer K.</h4>
+                <p>San Francisco, CA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us Today</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Ready to Solve Your Plumbing Problems</h3>
+            <p>
+              Don't let plumbing issues disrupt your home or business. Contact
+              us for prompt, professional service you can count on.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <h4>Phone</h4>
+                  <p>(818) 555-1234</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>service@goldenstateplumbing.com</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h4>Service Area</h4>
+                  <p>Throughout California</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-areas">
+              <h4>Areas We Serve</h4>
+              <p>
+                Los Angeles • San Diego • San Francisco • Sacramento • San Jose
+                • Fresno • Long Beach • Oakland • Bakersfield • Anaheim • And
+                surrounding areas
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info">
+            <h3>Schedule Service</h3>
+            <p>
+              Call us directly or use the information below to reach out. We
+              typically respond within 30 minutes during business hours.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <h4>Business Hours</h4>
+                  <p>Monday - Friday: 7:00 AM - 7:00 PM</p>
+                  <p>Saturday - Sunday: 8:00 AM - 5:00 PM</p>
+                  <p><strong>24/7 Emergency Service Available</strong></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <div>
+                  <h4>Payment Options</h4>
+                  <p>
+                    We accept cash, checks, and all major credit cards.
+                    Financing options available for larger projects.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="tel:8185551234"
+              class="btn"
+              style="margin-top: 20px; display: block; text-align: center"
+            >
+              <i class="fas fa-phone"></i> Call Now For Free Estimate
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Golden State Plumbing</h3>
+            <p>
+              Professional plumbing services with honesty, integrity, and
+              quality workmanship since 2005.
+            </p>
+            <p>Licensed, Bonded, and Insured</p>
+            <p>License #CAL129642</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+              <a href="#home">Home</a>
+              <a href="#services">Services</a>
+              <a href="#about">About Us</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-phone"></i> (818) 555-1234</p>
+            <p>
+              <i class="fas fa-envelope"></i> service@goldenstateplumbing.com
+            </p>
+            <p><i class="fas fa-map-marker-alt"></i> Serving California</p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; <span id="copyright-year">2025</span> Golden State Plumbing.
+            All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Simple script for smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Phone number click tracking (simulated)
+      document.querySelectorAll('a[href^="tel:"]').forEach((phoneLink) => {
+        phoneLink.addEventListener("click", function () {
+          console.log(
+            "Phone call initiated to: " +
+              this.getAttribute("href").replace("tel:", "")
+          );
+          // In a real website, you might send this to Google Analytics
+        });
+      });
+
+      // Update copyright year
+      const yearElement = document.getElementById("copyright-year");
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
+</html>
